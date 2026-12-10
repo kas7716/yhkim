@@ -19,6 +19,7 @@ SITE = {
     "person": "Diana Kim",
     "email": "kas7716@gmail.com",
     "linkedin": "https://www.linkedin.com/in/yuhan-kim-8118813b3/",
+    "instagram": "https://www.instagram.com/finite_di/",
     "description": "Portfolio of Diana (Yuhan) Kim, a Vancouver based designer working across graphic design, UI/UX and marketing.",
     "edition": "No. 2",
 }
@@ -497,6 +498,13 @@ def contact_actions():
     return out
 
 
+def contact_card():
+    """Clip and keep card: social links on top, tear-off email tabs below (js/main.js copies the email)."""
+    links = "".join(f'<p><a href="{url}" target="_blank" rel="noopener">{label}</a></p>' for label, url in (("LinkedIn", SITE["linkedin"]), ("Instagram", SITE["instagram"])) if url)
+    tabs = '<div class="tabs">' + "".join(f'<button class="tab" type="button" aria-label="Tear off a tab and copy my email address">{SITE["email"]}</button>' for _ in range(6)) + '</div><p class="pen card__note" aria-hidden="true">take one!</p>'
+    return f'<div class="card card--tear" data-tear data-email="{SITE["email"]}"><div class="card__sheet"><p class="kicker kicker--red">Clip and keep</p><h3>{e(SITE["person"])}</h3><p>Graphic design, UI/UX, marketing<br>Vancouver, BC</p>{links}</div>{tabs}</div>'
+
+
 def callout(title_html, extra="", anchor=""):
     return f"""  <section class="callout"{f' id="{anchor}"' if anchor else ''}>
     <img class="callout__bg" src="assets/img/press.jpg" alt="" loading="lazy">
@@ -604,7 +612,7 @@ def page_home():
     </div>
   </section>
 
-{callout(f'Something worth <span class="circled">keeping?{CIRCLE}</span>')}</main>
+{callout(f'Something worth <span class="circled">keeping?{CIRCLE}</span>', contact_card())}</main>
 """ + foot(matter=True)
 
 
@@ -666,9 +674,7 @@ def page_story(i):
 
 def page_about():
     exp = "".join(f'<li><span class="when">{e(w)}</span><div><h3>{e(t)}</h3><p>{e(d)}</p></div></li>' for w, t, d in EXPERIENCE)
-    li = f'<p><a href="{SITE["linkedin"]}" target="_blank" rel="noopener">LinkedIn</a></p>' if SITE["linkedin"] else ""
-    tabs = '<div class="tabs">' + "".join(f'<button class="tab" type="button" aria-label="Tear off a tab and copy my email address">{SITE["email"]}</button>' for _ in range(6)) + '</div><p class="pen card__note" data-note aria-live="polite">take one!</p>'
-    card = f'<div class="card card--tear" data-tear data-email="{SITE["email"]}"><div class="card__sheet"><p class="kicker kicker--red">Clip and keep</p><h3>{e(SITE["person"])}</h3><p>Graphic design, UI/UX, marketing<br>Vancouver, BC</p><p><a href="mailto:{SITE["email"]}">{SITE["email"]}</a></p>{li}</div>{tabs}</div>'
+    card = contact_card()
     return head("About", "About Diana (Yuhan) Kim: designer in Vancouver with a marketing and product background from Seoul.", "about.html", "assets/img/diana.jpg") + top("about") + f"""<main id="main">
   <article class="wrap">
     <header class="article__head">

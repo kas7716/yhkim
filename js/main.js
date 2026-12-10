@@ -16,12 +16,23 @@
 
   /* Clip and keep: tear off a tab to copy the email */
   document.querySelectorAll("[data-tear]").forEach(function (card) {
-    var note = card.querySelector("[data-note]");
+    var toast = document.createElement("div");
+    toast.className = "toast";
+    toast.setAttribute("role", "status");
+    document.body.appendChild(toast);
+    var timer;
+    var show = function (msg) {
+      toast.textContent = msg;
+      toast.classList.add("is-on");
+      clearTimeout(timer);
+      timer = setTimeout(function () { toast.classList.remove("is-on"); }, 2500);
+    };
     card.querySelectorAll(".tab").forEach(function (tab) {
       tab.addEventListener("click", function () {
-        var done = function () { note.textContent = "email copied!"; };
-        if (navigator.clipboard) navigator.clipboard.writeText(card.dataset.email).then(done, function () { note.textContent = "it's yours!"; });
-        else note.textContent = "it's yours!";
+        var email = card.dataset.email;
+        var fail = function () { show("Copy did not work. My email is " + email); };
+        if (navigator.clipboard) navigator.clipboard.writeText(email).then(function () { show("Email copied: " + email); }, fail);
+        else fail();
         tab.classList.add("is-torn");
         tab.setAttribute("aria-hidden", "true");
         tab.tabIndex = -1;
