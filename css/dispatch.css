@@ -273,7 +273,7 @@ ul, ol { list-style: none; }
 .tab:hover, .tab:focus-visible { transform: rotate(-5deg); }
 .tab.is-torn { animation: tear 0.9s ease-in forwards; pointer-events: none; }
 @keyframes tear { 25% { transform: translateY(0.4rem) rotate(-12deg); } 100% { transform: translate(1.5rem, 60vh) rotate(50deg); opacity: 0; visibility: hidden; } }
-.card__note { position: absolute; right: -0.6rem; bottom: -2.2rem; transform: rotate(-6deg); color: var(--red); font-size: 1.5rem; }
+.card .card__note { position: absolute; right: -0.4rem; bottom: -2.6rem; margin: 0; transform: rotate(-6deg); color: var(--red); font-size: 1.7rem; line-height: 1; }
 
 /* Footer */
 .footer { border-top: var(--thick); }
