@@ -265,6 +265,15 @@ ul, ol { list-style: none; }
 .card h3 { font-weight: 900; font-variation-settings: "SOFT" 100, "WONK" 1; font-size: 2rem; line-height: 1; letter-spacing: -0.03em; margin-top: 0.3rem; }
 .card p { margin-top: 0.5rem; font-size: 0.98rem; }
 .card a { font-weight: 700; }
+/* Tear-off tabs, like a flyer on a telephone pole */
+.card--tear { background: none; border: 0; padding: 0; }
+.card__sheet { background: var(--sheet); border: 2px dashed var(--ink); border-bottom-style: dotted; padding: 1.3rem 1.4rem 1.2rem; }
+.tabs { display: flex; }
+.tab { flex: 1; min-width: 0; background: var(--sheet); color: var(--ink); border: 2px dashed var(--ink); border-top: 0; border-left-width: 1px; border-right-width: 1px; padding: 0.7rem 0; writing-mode: vertical-rl; font: 700 0.72rem/1 var(--label); font-stretch: 80%; letter-spacing: 0.02em; text-align: center; cursor: grab; transform-origin: 50% 0; transition: transform 0.2s; }
+.tab:hover, .tab:focus-visible { transform: rotate(-5deg); }
+.tab.is-torn { animation: tear 0.9s ease-in forwards; pointer-events: none; }
+@keyframes tear { 25% { transform: translateY(0.4rem) rotate(-12deg); } 100% { transform: translate(1.5rem, 60vh) rotate(50deg); opacity: 0; visibility: hidden; } }
+.card__note { position: absolute; right: -0.6rem; bottom: -2.2rem; transform: rotate(-6deg); color: var(--red); font-size: 1.5rem; }
 
 /* Footer */
 .footer { border-top: var(--thick); }
@@ -314,6 +323,8 @@ ul, ol { list-style: none; }
   .underline path, .circled path { animation: none; stroke-dashoffset: 0; }
   .pic img, .story__title span, .next strong span, .btn { transition: none; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+  .tab { transition: none; }
+  .tab.is-torn { animation: none; visibility: hidden; }
 }
 
 /* Real work: full colour, never cropped */

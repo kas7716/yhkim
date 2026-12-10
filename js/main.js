@@ -14,6 +14,21 @@
     });
   }
 
+  /* Clip and keep: tear off a tab to copy the email */
+  document.querySelectorAll("[data-tear]").forEach(function (card) {
+    var note = card.querySelector("[data-note]");
+    card.querySelectorAll(".tab").forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        var done = function () { note.textContent = "email copied!"; };
+        if (navigator.clipboard) navigator.clipboard.writeText(card.dataset.email).then(done, function () { note.textContent = "it's yours!"; });
+        else note.textContent = "it's yours!";
+        tab.classList.add("is-torn");
+        tab.setAttribute("aria-hidden", "true");
+        tab.tabIndex = -1;
+      });
+    });
+  });
+
   /* Today's date in the dateline */
   var dateEl = document.querySelector("[data-today]");
   if (dateEl) {
